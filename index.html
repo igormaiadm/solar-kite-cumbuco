@@ -4,6 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solar Kite Cumbuco — Gestão &amp; Caixa</title>
+  <meta name="theme-color" content="#124E54" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Solar Kite" />
+  <link id="faviconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='57' fill='%23FAF6EE' stroke='%23124E54' stroke-width='4'/%3E%3Ccircle cx='60' cy='60' r='51' stroke='%23E07A22' stroke-width='2' fill='none'/%3E%3Ccircle cx='60' cy='60' r='45' stroke='%23124E54' stroke-width='1.6' fill='none'/%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='60' cy='60' r='43.5'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='120' height='120' fill='%23FAF6EE'/%3E%3Ccircle cx='46' cy='63' r='14' fill='%23E07A22'/%3E%3Ccircle cx='46' cy='63' r='9.5' fill='%23F29E38'/%3E%3Cg stroke='%23E07A22' stroke-width='1.8' stroke-linecap='round'%3E%3Cline x1='46' y1='44' x2='46' y2='39'/%3E%3Cline x1='35' y1='47' x2='32' y2='43'/%3E%3Cline x1='57' y1='47' x2='60' y2='43'/%3E%3Cline x1='29' y1='55' x2='25' y2='53'/%3E%3Cline x1='63' y1='55' x2='67' y2='53'/%3E%3C/g%3E%3Cpath d='M16 42 C24 38, 32 41, 37 47 C31 44, 24 44, 16 47 Z' fill='%23124E54'/%3E%3Cpath d='M15 49 C23 46, 30 48, 35 53 C29 51, 23 51, 15 54 Z' fill='%23124E54'/%3E%3Cpath d='M104 51 C96 48, 89 50, 84 55 C90 53, 96 53, 104 56 Z' fill='%23124E54'/%3E%3Cpath d='M105 57 C97 55, 91 57, 86 61 C92 59, 97 59, 105 62 Z' fill='%23124E54'/%3E%3Cpath d='M62 32 C72 26, 84 31, 83 43 C79 39, 71 36, 63 39 Z' fill='%23E07A22' stroke='%23124E54' stroke-width='1.8'/%3E%3Cpath d='M72 29 C77 30, 81 34, 81 40 L76 38 C75 34, 73 32, 69 31 Z' fill='%231E7D86'/%3E%3Cline x1='64' y1='38' x2='49' y2='62' stroke='%23124E54' stroke-width='1.4'/%3E%3Cline x1='81' y1='42' x2='49' y2='62' stroke='%23124E54' stroke-width='1.4'/%3E%3Crect x='12' y='63' width='96' height='45' fill='%231E7D86'/%3E%3Cpath d='M14 73 Q34 67, 54 73 T94 71 Q101 69, 106 72 L106 106 L14 106 Z' fill='%232A9AA4'/%3E%3Cpath d='M14 82 Q38 76, 62 83 T106 80 L106 106 L14 106 Z' fill='%23FAF6EE' opacity='0.92'/%3E%3Cpath d='M14 86 Q38 80, 62 87 T106 84 L106 106 L14 106 Z' fill='%23124E54'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" />
+  <script>
+    // Gera dinamicamente o apple-touch-icon (180x180 PNG) a partir do emblema vetorial SVG para iOS/Safari
+    (function generateAppleTouchIcon() {
+      try {
+        const svgLink = document.getElementById('faviconSvg');
+        const appleLink = document.getElementById('appleTouchIcon');
+        if (!svgLink || !appleLink) return;
+
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#124E54';
+          ctx.fillRect(0, 0, 180, 180);
+          ctx.drawImage(img, 14, 14, 152, 152);
+          appleLink.href = canvas.toDataURL('image/png');
+        };
+        img.src = svgLink.href;
+      } catch (e) {
+        console.warn('Falha ao gerar apple-touch-icon:', e);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,6 +65,120 @@
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 56px;
+    }
+
+    /* Tela de Autenticação */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top right, rgba(30, 125, 134, 0.14), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(224, 122, 34, 0.14), transparent 45%),
+        var(--cream);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--amber);
+      border-radius: 22px;
+      padding: 30px 28px;
+      box-shadow: 0 22px 48px rgba(18, 78, 84, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .auth-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .auth-logo-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--cream);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(18, 78, 84, 0.16);
+    }
+
+    .auth-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .auth-brand h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--teal-deep);
+      line-height: 1.15;
+    }
+
+    .auth-brand p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-error {
+      background: #FDECEC;
+      border: 1px solid #F7C5C2;
+      color: #991B1B;
+      font-size: 0.8rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .auth-footer-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
     }
 
     .topbar {
@@ -80,6 +225,26 @@
 
     .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(250, 246, 238, 0.24);
+      font-size: 0.76rem;
+      color: #FAF6EE;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      display: inline-block;
+    }
+    .sync-dot.local { background: #FBBF24; }
+
     .topbar select, .topbar .btn-ghost {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(250, 246, 238, 0.28);
@@ -91,7 +256,7 @@
     select, input {
       font: inherit;
       font-size: 0.88rem;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface);
@@ -110,9 +275,11 @@
       transition: 0.16s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 7px;
     }
     .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-block { width: 100%; }
     .btn-primary {
       background: var(--amber);
       color: #FFFFFF;
@@ -342,23 +509,23 @@
     .modal-footer { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
     .spacer { flex: 1; }
 
-    .empty-state { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.85rem; }
-
-    .toast {
+    .toast-box {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      z-index: 50;
+      z-index: 60;
       background: var(--teal-deep);
       color: #FFFFFF;
-      border-left: 4px solid var(--amber);
-      padding: 12px 16px;
+      border: 1px solid var(--amber);
+      padding: 10px 16px;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(18, 78, 84, 0.28);
-      display: none;
+      box-shadow: 0 12px 28px rgba(18, 78, 84, 0.28);
     }
+
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.85rem; }
+    [hidden] { display: none !important; }
 
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -372,156 +539,240 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo-crest" aria-label="Logo Solar Kite Cumbuco">
-        <svg viewBox="0 0 120 120" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="57" fill="#FAF6EE" stroke="#124E54" stroke-width="3.2"/>
-          <circle cx="60" cy="60" r="51.5" stroke="#E07A22" stroke-width="1.6"/>
-          <circle cx="60" cy="60" r="45.5" stroke="#124E54" stroke-width="1.4"/>
-          <clipPath id="crestClip"><circle cx="60" cy="60" r="44"/></clipPath>
-          <g clip-path="url(#crestClip)">
-            <rect width="120" height="120" fill="#FAF6EE"/>
-            <circle cx="46" cy="63" r="14" fill="#E07A22"/>
-            <circle cx="46" cy="63" r="9.5" fill="#F29E38"/>
-            <g stroke="#E07A22" stroke-width="1.6" stroke-linecap="round">
-              <line x1="46" y1="44" x2="46" y2="40"/>
-              <line x1="35" y1="47" x2="32.5" y2="43.5"/>
-              <line x1="57" y1="47" x2="59.5" y2="43.5"/>
-              <line x1="29" y1="55" x2="25.5" y2="53"/>
-              <line x1="63" y1="55" x2="66.5" y2="53"/>
+
+  <!-- TELA DE AUTENTICAÇÃO -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo-wrap" aria-label="Emblema Solar Kite Cumbuco">
+          <svg viewBox="0 0 120 120" width="80" height="80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="57" fill="#FAF6EE" stroke="#124E54" stroke-width="3.2"/>
+            <circle cx="60" cy="60" r="51.5" stroke="#E07A22" stroke-width="1.6"/>
+            <circle cx="60" cy="60" r="45.5" stroke="#124E54" stroke-width="1.4"/>
+            <clipPath id="authCrestClip"><circle cx="60" cy="60" r="44"/></clipPath>
+            <g clip-path="url(#authCrestClip)">
+              <rect width="120" height="120" fill="#FAF6EE"/>
+              <circle cx="46" cy="63" r="14" fill="#E07A22"/>
+              <circle cx="46" cy="63" r="9.5" fill="#F29E38"/>
+              <g stroke="#E07A22" stroke-width="1.6" stroke-linecap="round">
+                <line x1="46" y1="44" x2="46" y2="40"/>
+                <line x1="35" y1="47" x2="32.5" y2="43.5"/>
+                <line x1="57" y1="47" x2="59.5" y2="43.5"/>
+                <line x1="29" y1="55" x2="25.5" y2="53"/>
+                <line x1="63" y1="55" x2="66.5" y2="53"/>
+              </g>
+              <path d="M16 42 C24 38, 32 41, 37 47 C31 44, 24 44, 16 47 Z" fill="#124E54"/>
+              <path d="M15 49 C23 46, 30 48, 35 53 C29 51, 23 51, 15 54 Z" fill="#124E54"/>
+              <path d="M104 51 C96 48, 89 50, 84 55 C90 53, 96 53, 104 56 Z" fill="#124E54"/>
+              <path d="M105 57 C97 55, 91 57, 86 61 C92 59, 97 59, 105 62 Z" fill="#124E54"/>
+              <path d="M62 32 C72 26, 84 31, 83 43 C79 39, 71 36, 63 39 Z" fill="#E07A22" stroke="#124E54" stroke-width="1.6"/>
+              <path d="M72 29 C77 30, 81 34, 81 40 L76 38 C75 34, 73 32, 69 31 Z" fill="#1E7D86"/>
+              <line x1="64" y1="38" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
+              <line x1="81" y1="42" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
+              <rect x="12" y="63" width="96" height="45" fill="#1E7D86"/>
+              <path d="M14 73 Q34 67, 54 73 T94 71 Q101 69, 106 72 L106 106 L14 106 Z" fill="#2A9AA4"/>
+              <path d="M14 82 Q38 76, 62 83 T106 80 L106 106 L14 106 Z" fill="#FAF6EE" opacity="0.92"/>
+              <path d="M14 86 Q38 80, 62 87 T106 84 L106 106 L14 106 Z" fill="#124E54"/>
             </g>
-            <path d="M16 42 C24 38, 32 41, 37 47 C31 44, 24 44, 16 47 Z" fill="#124E54"/>
-            <path d="M15 49 C23 46, 30 48, 35 53 C29 51, 23 51, 15 54 Z" fill="#124E54"/>
-            <path d="M104 51 C96 48, 89 50, 84 55 C90 53, 96 53, 104 56 Z" fill="#124E54"/>
-            <path d="M105 57 C97 55, 91 57, 86 61 C92 59, 97 59, 105 62 Z" fill="#124E54"/>
-            <path d="M62 32 C72 26, 84 31, 83 43 C79 39, 71 36, 63 39 Z" fill="#E07A22" stroke="#124E54" stroke-width="1.6"/>
-            <path d="M72 29 C77 30, 81 34, 81 40 L76 38 C75 34, 73 32, 69 31 Z" fill="#1E7D86"/>
-            <line x1="64" y1="38" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
-            <line x1="81" y1="42" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
-            <rect x="12" y="63" width="96" height="45" fill="#1E7D86"/>
-            <path d="M14 73 Q34 67, 54 73 T94 71 Q101 69, 106 72 L106 106 L14 106 Z" fill="#2A9AA4"/>
-            <path d="M14 82 Q38 76, 62 83 T106 80 L106 106 L14 106 Z" fill="#FAF6EE" opacity="0.92"/>
-            <path d="M14 86 Q38 80, 62 87 T106 84 L106 106 L14 106 Z" fill="#124E54"/>
-          </g>
-        </svg>
-      </div>
-      <div>
-        <div class="brand-kicker">CUMBUCO · CEARÁ · BOUTIQUE STAY</div>
+          </svg>
+        </div>
+        <span class="auth-kicker">Acesso Restrito · Proprietário</span>
         <h1>Solar Kite Cumbuco</h1>
-        <p>Controle de Reservas, Fluxo Líquido &amp; Operação</p>
+        <p>Entre para acessar reservas, fluxo líquido e custos operacionais</p>
       </div>
+
+      <div id="authErrorBox" class="auth-error" hidden></div>
+
+      <button type="button" id="btnGoogleLogin" class="btn btn-ghost btn-block">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.6 2.8C6.1 7.2 8.8 5 12 5z"/>
+          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+          <path fill="#FBBC05" d="M5.2 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.6-2.8z"/>
+          <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.2-6.8-5.1l-3.6 2.8C3.5 20.9 7.4 24 12 24z"/>
+        </svg>
+        Entrar com Google
+      </button>
+
+      <div class="auth-divider">ou com e-mail e senha</div>
+
+      <form id="emailLoginForm" class="auth-form">
+        <label>E-mail cadastrado
+          <input type="email" id="loginEmail" placeholder="seuemail@gmail.com" required autocomplete="email" />
+        </label>
+        <label>Senha
+          <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Entrar no Painel</button>
+      </form>
+
+      <button type="button" id="btnLocalFallback" class="btn btn-sm btn-ghost btn-block" hidden>
+        Continuar em modo local (Firebase ainda não configurado)
+      </button>
+
+      <p class="auth-footer-note">
+        Protegido por Firebase Authentication · Sincronização segura entre Desktop e iPhone.
+      </p>
     </div>
-    <div class="topbar-actions">
-      <select id="monthFilter" aria-label="Filtrar mês"></select>
-      <button class="btn btn-ghost" id="btnExport" type="button">Exportar JSON</button>
-      <label class="btn btn-ghost" for="importFile">Importar</label>
-      <input type="file" id="importFile" accept=".json" hidden />
-      <button class="btn btn-primary" id="btnNewBooking" type="button">+ Nova Reserva</button>
-    </div>
-  </header>
+  </section>
 
-  <div id="toast" class="toast"></div>
-
-  <main class="container">
-    <section class="hero-strip">
-      <div>
-        <span class="hero-tag">Painel do Proprietário</span>
-        <h2>Gestão financeira e turnover em tempo real</h2>
-      </div>
-      <div class="hero-palette-dots" title="Identidade Visual Solar Kite Cumbuco">
-        <span style="background:#124E54"></span>
-        <span style="background:#1E7D86"></span>
-        <span style="background:#E07A22"></span>
-        <span style="background:#FAF6EE; border:1px solid #d6ccb8"></span>
-      </div>
-    </section>
-
-    <section class="kpi-grid">
-      <article class="kpi-card">
-        <span class="kpi-label">Receita Líquida (Airbnb)</span>
-        <strong class="kpi-value" id="kpiNetRevenue">R$ 0,00</strong>
-        <small class="kpi-sub" id="kpiGrossSub">Bruto: R$ 0,00 · Taxas: R$ 0,00</small>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Custos Operacionais</span>
-        <strong class="kpi-value text-danger" id="kpiExpenses">R$ 0,00</strong>
-        <small class="kpi-sub">Limpeza, condomínio, luz, internet</small>
-      </article>
-      <article class="kpi-card highlight">
-        <span class="kpi-label">Resultado Líquido</span>
-        <strong class="kpi-value" id="kpiProfit">R$ 0,00</strong>
-        <small class="kpi-sub" id="kpiMarginSub">Margem operacional: 0%</small>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Ocupação &amp; Diária Média</span>
-        <strong class="kpi-value" id="kpiOccupancy">0%</strong>
-        <small class="kpi-sub" id="kpiAdrSub">0 noites · Diária líq. R$ 0,00</small>
-      </article>
-    </section>
-
-    <section class="main-grid">
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Reservas</h2>
-            <p class="panel-sub">Clique em qualquer reserva para editar ou alterar status</p>
-          </div>
-          <div class="filter-pills" id="statusPills">
-            <button type="button" class="pill active" data-status="ALL">Todas</button>
-            <button type="button" class="pill" data-status="Confirmada">Confirmadas</button>
-            <button type="button" class="pill" data-status="Concluída">Concluídas</button>
-            <button type="button" class="pill" data-status="Pendente">Pendentes</button>
-          </div>
+  <!-- APLICATIVO PRINCIPAL (VISÍVEL APÓS LOGIN) -->
+  <div id="appShell" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-crest" aria-label="Logo Solar Kite Cumbuco">
+          <svg viewBox="0 0 120 120" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="57" fill="#FAF6EE" stroke="#124E54" stroke-width="3.2"/>
+            <circle cx="60" cy="60" r="51.5" stroke="#E07A22" stroke-width="1.6"/>
+            <circle cx="60" cy="60" r="45.5" stroke="#124E54" stroke-width="1.4"/>
+            <clipPath id="crestClip"><circle cx="60" cy="60" r="44"/></clipPath>
+            <g clip-path="url(#crestClip)">
+              <rect width="120" height="120" fill="#FAF6EE"/>
+              <circle cx="46" cy="63" r="14" fill="#E07A22"/>
+              <circle cx="46" cy="63" r="9.5" fill="#F29E38"/>
+              <g stroke="#E07A22" stroke-width="1.6" stroke-linecap="round">
+                <line x1="46" y1="44" x2="46" y2="40"/>
+                <line x1="35" y1="47" x2="32.5" y2="43.5"/>
+                <line x1="57" y1="47" x2="59.5" y2="43.5"/>
+                <line x1="29" y1="55" x2="25.5" y2="53"/>
+                <line x1="63" y1="55" x2="66.5" y2="53"/>
+              </g>
+              <path d="M16 42 C24 38, 32 41, 37 47 C31 44, 24 44, 16 47 Z" fill="#124E54"/>
+              <path d="M15 49 C23 46, 30 48, 35 53 C29 51, 23 51, 15 54 Z" fill="#124E54"/>
+              <path d="M104 51 C96 48, 89 50, 84 55 C90 53, 96 53, 104 56 Z" fill="#124E54"/>
+              <path d="M105 57 C97 55, 91 57, 86 61 C92 59, 97 59, 105 62 Z" fill="#124E54"/>
+              <path d="M62 32 C72 26, 84 31, 83 43 C79 39, 71 36, 63 39 Z" fill="#E07A22" stroke="#124E54" stroke-width="1.6"/>
+              <path d="M72 29 C77 30, 81 34, 81 40 L76 38 C75 34, 73 32, 69 31 Z" fill="#1E7D86"/>
+              <line x1="64" y1="38" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
+              <line x1="81" y1="42" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
+              <rect x="12" y="63" width="96" height="45" fill="#1E7D86"/>
+              <path d="M14 73 Q34 67, 54 73 T94 71 Q101 69, 106 72 L106 106 L14 106 Z" fill="#2A9AA4"/>
+              <path d="M14 82 Q38 76, 62 83 T106 80 L106 106 L14 106 Z" fill="#FAF6EE" opacity="0.92"/>
+              <path d="M14 86 Q38 80, 62 87 T106 84 L106 106 L14 106 Z" fill="#124E54"/>
+            </g>
+          </svg>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Hóspede</th>
-                <th>Check-in</th>
-                <th>Check-out</th>
-                <th>Noites</th>
-                <th>Líquido</th>
-                <th>Status</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="bookingsBody"></tbody>
-          </table>
+        <div>
+          <div class="brand-kicker">CUMBUCO · CEARÁ · BOUTIQUE STAY</div>
+          <h1>Solar Kite Cumbuco</h1>
+          <p>Controle de Reservas, Fluxo Líquido &amp; Operação</p>
         </div>
       </div>
 
-      <div class="side-stack">
+      <div class="topbar-actions">
+        <div class="user-pill" title="Status de sincronização e conta conectada">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="userDisplayEmail">Conectado</span>
+        </div>
+        <select id="monthFilter" aria-label="Filtrar mês"></select>
+        <button class="btn btn-ghost" id="btnExport">Exportar JSON</button>
+        <label class="btn btn-ghost" for="importFile">Importar</label>
+        <input type="file" id="importFile" accept=".json" hidden />
+        <button class="btn btn-primary" id="btnNewBooking">+ Nova Reserva</button>
+        <button class="btn btn-ghost" id="btnLogout" title="Encerrar sessão">Sair</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-strip">
+        <div>
+          <span class="hero-tag">Painel do Proprietário</span>
+          <h2>Gestão financeira e turnover em tempo real</h2>
+        </div>
+        <div class="hero-palette-dots" title="Identidade Visual Solar Kite Cumbuco">
+          <span style="background:#124E54"></span>
+          <span style="background:#1E7D86"></span>
+          <span style="background:#E07A22"></span>
+          <span style="background:#FAF6EE; border:1px solid #d6ccb8"></span>
+        </div>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Receita Líquida (Airbnb)</span>
+          <strong class="kpi-value" id="kpiNetRevenue">R$ 0,00</strong>
+          <small class="kpi-sub" id="kpiGrossSub">Bruto: R$ 0,00 · Taxas: R$ 0,00</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Custos Operacionais</span>
+          <strong class="kpi-value text-danger" id="kpiExpenses">R$ 0,00</strong>
+          <small class="kpi-sub">Limpeza, condomínio, luz, internet</small>
+        </article>
+        <article class="kpi-card highlight">
+          <span class="kpi-label">Resultado Líquido</span>
+          <strong class="kpi-value" id="kpiProfit">R$ 0,00</strong>
+          <small class="kpi-sub" id="kpiMarginSub">Margem operacional: 0%</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Ocupação &amp; Diária Média</span>
+          <strong class="kpi-value" id="kpiOccupancy">0%</strong>
+          <small class="kpi-sub" id="kpiAdrSub">0 noites · Diária líq. R$ 0,00</small>
+        </article>
+      </section>
+
+      <section class="main-grid">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2>Custos &amp; Fixos</h2>
-              <p class="panel-sub">Limpeza, energia, internet, manutenção</p>
+              <h2>Reservas</h2>
+              <p class="panel-sub">Clique em qualquer reserva para editar ou alterar status</p>
             </div>
-            <button type="button" class="btn btn-sm btn-accent" id="btnNewExpense">+ Custo</button>
+            <div class="filter-pills" id="statusPills">
+              <button class="pill active" data-status="ALL">Todas</button>
+              <button class="pill" data-status="Confirmada">Confirmadas</button>
+              <button class="pill" data-status="Concluída">Concluídas</button>
+              <button class="pill" data-status="Pendente">Pendentes</button>
+            </div>
           </div>
-          <ul class="expense-list" id="expensesList"></ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hóspede</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Noites</th>
+                  <th>Líquido</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="bookingsBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Checklist de Turnover</h2>
-              <p class="panel-sub" id="checklistProgress">0 de 0 concluídos</p>
+        <div class="side-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Custos &amp; Fixos</h2>
+                <p class="panel-sub">Limpeza, energia, internet, manutenção</p>
+              </div>
+              <button class="btn btn-sm btn-accent" id="btnNewExpense">+ Custo</button>
             </div>
-            <button type="button" class="btn btn-sm btn-ghost" id="btnResetChecklist">Resetar</button>
+            <ul class="expense-list" id="expensesList"></ul>
           </div>
-          <ul class="checklist" id="checklist"></ul>
-          <form class="inline-form" id="addChecklistForm">
-            <input type="text" id="newCheckItem" placeholder="Adicionar item ao checklist..." required />
-            <button type="submit" class="btn btn-sm btn-ghost">Add</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
 
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Checklist de Turnover</h2>
+                <p class="panel-sub" id="checklistProgress">0 de 0 concluídos</p>
+              </div>
+              <button class="btn btn-sm btn-ghost" id="btnResetChecklist">Resetar</button>
+            </div>
+            <ul class="checklist" id="checklist"></ul>
+            <form class="inline-form" id="addChecklistForm">
+              <input type="text" id="newCheckItem" placeholder="Adicionar item ao checklist..." required />
+              <button type="submit" class="btn btn-sm btn-ghost">Add</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL RESERVA -->
   <dialog id="bookingModal" class="modal">
     <form method="dialog" id="bookingForm" class="modal-card">
       <div class="modal-header">
@@ -564,6 +815,7 @@
     </form>
   </dialog>
 
+  <!-- MODAL CUSTO -->
   <dialog id="expenseModal" class="modal">
     <form method="dialog" id="expenseForm" class="modal-card">
       <div class="modal-header">
@@ -591,7 +843,40 @@
     </form>
   </dialog>
 
-  <script>
+  <div id="toastBox" class="toast-box" hidden></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // CONFIGURAÇÃO DO FIREBASE E SEGURANÇA (Substitua com os dados do seu projeto)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:000000000000"
+    };
+
+    // Opcional: liste os e-mails autorizados (ex: ["seuemail@gmail.com"]). Deixe [] para aceitar qualquer usuário autenticado no seu Firebase.
+    const ALLOWED_EMAILS = [];
+    const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'solar-kite-cumbuco';
     const STORAGE_KEY = 'solar_kite_cumbuco_v1';
 
     const defaultState = {
@@ -614,19 +899,37 @@
       ]
     };
 
-    let state = loadState();
+    let state = loadLocalState();
     let statusFilter = 'ALL';
-    let toastTimer = null;
+    let currentUser = null;
+    let useCloud = false;
+    let unsubscribeSnapshot = null;
+    let auth = null;
+    let db = null;
+
+    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('SUA_');
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.hidden = false;
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => { box.hidden = true; }, 3200);
     }
 
-    function loadState() {
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      box.textContent = msg;
+      box.hidden = false;
+    }
+
+    function clearAuthError() {
+      const box = document.getElementById('authErrorBox');
+      box.textContent = '';
+      box.hidden = true;
+    }
+
+    function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
@@ -634,10 +937,147 @@
       return structuredClone(defaultState);
     }
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    async function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (useCloud && db && currentUser) {
+        try {
+          const ref = doc(db, 'artifacts', APP_ID, 'users', currentUser.uid, 'dashboard', 'state');
+          await setDoc(ref, {
+            bookings: state.bookings,
+            expenses: state.expenses,
+            checklist: state.checklist,
+            updatedAt: new Date().toISOString()
+          });
+        } catch (err) {
+          console.error('Erro ao sincronizar no Firestore:', err);
+          showToast('Aviso: salvo localmente (falha na nuvem).');
+        }
+      }
     }
 
+    function enterApp(user, cloudEnabled) {
+      currentUser = user;
+      useCloud = cloudEnabled;
+      document.getElementById('authScreen').hidden = true;
+      document.getElementById('appShell').hidden = false;
+
+      const dot = document.getElementById('syncDot');
+      const emailSpan = document.getElementById('userDisplayEmail');
+      if (cloudEnabled && user) {
+        dot.classList.remove('local');
+        emailSpan.textContent = user.email || 'Conta Conectada';
+        startFirestoreSync(user.uid);
+      } else {
+        dot.classList.add('local');
+        emailSpan.textContent = 'Modo Local (Offline)';
+        render();
+      }
+    }
+
+    function startFirestoreSync(uid) {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      const ref = doc(db, 'artifacts', APP_ID, 'users', uid, 'dashboard', 'state');
+      unsubscribeSnapshot = onSnapshot(ref, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.bookings && data.expenses && data.checklist) {
+            state = {
+              bookings: data.bookings,
+              expenses: data.expenses,
+              checklist: data.checklist
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
+        } else {
+          saveState();
+        }
+        render();
+      }, (err) => {
+        console.error('Erro no listener Firestore:', err);
+        showToast('Erro de permissão no Firestore. Verifique as regras.');
+      });
+    }
+
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+          if (user) {
+            if (ALLOWED_EMAILS.length > 0 && !ALLOWED_EMAILS.includes((user.email || '').toLowerCase())) {
+              await signOut(auth);
+              showAuthError(`Acesso negado para ${user.email}. Apenas o proprietário autorizado pode entrar.`);
+              return;
+            }
+            clearAuthError();
+            enterApp(user, true);
+          } else {
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+            currentUser = null;
+            useCloud = false;
+            document.getElementById('appShell').hidden = true;
+            document.getElementById('authScreen').hidden = false;
+          }
+        });
+      } catch (err) {
+        showAuthError('Erro ao inicializar Firebase: ' + err.message);
+        document.getElementById('btnLocalFallback').hidden = false;
+      }
+    } else {
+      document.getElementById('btnLocalFallback').hidden = false;
+      showAuthError('Configure o objeto firebaseConfig no código para ativar o login na nuvem, ou acesse abaixo em modo local.');
+    }
+
+    document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
+      clearAuthError();
+      if (!auth) {
+        showAuthError('Firebase ainda não configurado no arquivo HTML.');
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        showAuthError('Não foi possível entrar com Google: ' + err.message);
+      }
+    });
+
+    document.getElementById('emailLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAuthError();
+      if (!auth) {
+        showAuthError('Firebase ainda não configurado no arquivo HTML.');
+        return;
+      }
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        showAuthError('E-mail ou senha inválidos (' + err.code + ').');
+      }
+    });
+
+    document.getElementById('btnLocalFallback').addEventListener('click', () => {
+      clearAuthError();
+      enterApp(null, false);
+      showToast('Entrou em modo local.');
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (auth && currentUser) {
+        await signOut(auth);
+      } else {
+        document.getElementById('appShell').hidden = true;
+        document.getElementById('authScreen').hidden = false;
+      }
+    });
+
+    // =========================================================================
+    // LÓGICA DO DASHBOARD (KPIs, RESERVAS, CUSTOS E CHECKLIST)
+    // =========================================================================
     const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
     function calcNights(inStr, outStr) {
@@ -725,7 +1165,7 @@
           <td>${nights}</td>
           <td><strong>${brl(net)}</strong></td>
           <td><span class="badge badge-${b.status}">${b.status}</span></td>
-          <td><button type="button" class="icon-btn" title="Editar">✎</button></td>
+          <td><button class="icon-btn" title="Editar">✎</button></td>
         </tr>`;
       }).join('') : `<tr><td colspan="7" class="empty-state">Nenhuma reserva encontrada neste filtro.</td></tr>`;
 
@@ -733,7 +1173,7 @@
       expList.innerHTML = filteredExpenses.length ? filteredExpenses.map(e => `
         <li class="expense-item">
           <div class="expense-meta"><strong>${escapeHtml(e.title)}</strong><span>${escapeHtml(e.category)} · ${formatDateBR(e.date)}</span></div>
-          <div class="expense-right"><span>${brl(e.amount)}</span><button type="button" class="icon-btn" data-del-expense="${e.id}" title="Remover">✕</button></div>
+          <div class="expense-right"><span>${brl(e.amount)}</span><button class="icon-btn" data-del-expense="${e.id}" title="Remover">✕</button></div>
         </li>`).join('') : `<li class="empty-state">Sem custos lançados no período.</li>`;
 
       const checkUl = document.getElementById('checklist');
@@ -742,7 +1182,7 @@
       checkUl.innerHTML = state.checklist.map(c => `
         <li class="check-item ${c.done ? 'done' : ''}">
           <label class="check-label"><input type="checkbox" data-toggle-check="${c.id}" ${c.done ? 'checked' : ''} /><span>${escapeHtml(c.text)}</span></label>
-          <button type="button" class="icon-btn" data-del-check="${c.id}" title="Remover">✕</button>
+          <button class="icon-btn" data-del-check="${c.id}" title="Remover">✕</button>
         </li>`).join('');
     }
 
@@ -785,7 +1225,7 @@
       const booking = state.bookings.find(b => b.id === row.dataset.id);
       if (booking) openBookingModal(booking);
     });
-    bookingForm.addEventListener('submit', (e) => {
+    bookingForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('bookingId').value;
       const payload = {
@@ -803,18 +1243,19 @@
       if (id) {
         const idx = state.bookings.findIndex(b => b.id === id);
         if (idx !== -1) state.bookings[idx] = payload;
-        showToast('Reserva atualizada.');
-      } else {
-        state.bookings.push(payload);
-        showToast('Nova reserva salva.');
-      }
-      saveState(); bookingModal.close(); render();
+      } else state.bookings.push(payload);
+      await saveState();
+      bookingModal.close();
+      render();
+      showToast('Reserva salva.');
     });
-    document.getElementById('btnDeleteBooking').addEventListener('click', () => {
+    document.getElementById('btnDeleteBooking').addEventListener('click', async () => {
       const id = document.getElementById('bookingId').value;
       state.bookings = state.bookings.filter(b => b.id !== id);
-      saveState(); bookingModal.close(); render();
-      showToast('Reserva removida.');
+      await saveState();
+      bookingModal.close();
+      render();
+      showToast('Reserva excluída.');
     });
 
     const expenseModal = document.getElementById('expenseModal');
@@ -826,7 +1267,7 @@
     });
     document.getElementById('closeExpenseModal').addEventListener('click', () => expenseModal.close());
     document.getElementById('cancelExpenseModal').addEventListener('click', () => expenseModal.close());
-    expenseForm.addEventListener('submit', (e) => {
+    expenseForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       state.expenses.push({
         id: 'e_' + Date.now(),
@@ -835,42 +1276,48 @@
         amount: parseFloat(document.getElementById('expenseAmount').value) || 0,
         date: document.getElementById('expenseDate').value
       });
-      saveState(); expenseModal.close(); render();
-      showToast('Custo operacional salvo.');
+      await saveState();
+      expenseModal.close();
+      render();
+      showToast('Custo lançado.');
     });
-    document.getElementById('expensesList').addEventListener('click', (e) => {
+    document.getElementById('expensesList').addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-del-expense]');
       if (!btn) return;
       state.expenses = state.expenses.filter(x => x.id !== btn.dataset.delExpense);
-      saveState(); render();
-      showToast('Custo removido.');
+      await saveState();
+      render();
     });
 
-    document.getElementById('checklist').addEventListener('change', (e) => {
+    document.getElementById('checklist').addEventListener('change', async (e) => {
       const cb = e.target.closest('[data-toggle-check]');
       if (!cb) return;
       const item = state.checklist.find(c => c.id === cb.dataset.toggleCheck);
       if (item) item.done = cb.checked;
-      saveState(); render();
+      await saveState();
+      render();
     });
-    document.getElementById('checklist').addEventListener('click', (e) => {
+    document.getElementById('checklist').addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-del-check]');
       if (!btn) return;
       state.checklist = state.checklist.filter(c => c.id !== btn.dataset.delCheck);
-      saveState(); render();
+      await saveState();
+      render();
     });
-    document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
+    document.getElementById('addChecklistForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const input = document.getElementById('newCheckItem');
       const text = input.value.trim();
       if (!text) return;
       state.checklist.push({ id: 'c_' + Date.now(), text, done: false });
       input.value = '';
-      saveState(); render();
+      await saveState();
+      render();
     });
-    document.getElementById('btnResetChecklist').addEventListener('click', () => {
+    document.getElementById('btnResetChecklist').addEventListener('click', async () => {
       state.checklist.forEach(c => c.done = false);
-      saveState(); render();
+      await saveState();
+      render();
       showToast('Checklist resetado.');
     });
 
@@ -880,17 +1327,18 @@
       a.href = URL.createObjectURL(blob);
       a.download = `solar-kite-cumbuco-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      showToast('Backup JSON exportado.');
     });
     document.getElementById('importFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const parsed = JSON.parse(reader.result);
           if (parsed.bookings && parsed.expenses && parsed.checklist) {
-            state = parsed; saveState(); render();
+            state = parsed;
+            await saveState();
+            render();
             showToast('Backup importado com sucesso.');
           } else {
             showToast('Formato de JSON inválido.');
@@ -900,10 +1348,7 @@
         }
       };
       reader.readAsText(file);
-      e.target.value = '';
     });
-
-    render();
   </script>
 </body>
 </html>
