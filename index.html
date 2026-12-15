@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Kite Cumbuco — Gestão &amp; Caixa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF6EE;
+      --cream-dark: #F2EBDD;
+      --surface: #FFFFFF;
+      --border: #E4DBC9;
+      --teal-deep: #124E54;
+      --teal-deep-hover: #0D3A3F;
+      --turquoise: #1E7D86;
+      --turquoise-soft: #E6F4F5;
+      --amber: #E07A22;
+      --amber-hover: #C86714;
+      --amber-soft: #FDF1E6;
+      --text: #13363A;
+      --muted: #5C7375;
+      --danger: #C83E37;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+
+    .topbar {
+      background: var(--teal-deep);
+      color: var(--cream);
+      border-bottom: 3px solid var(--amber);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 8px 24px rgba(18, 78, 84, 0.16);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-crest {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--cream);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+    .brand-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #F4B06E;
+    }
+    .brand h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+    .brand p { font-size: 0.8rem; color: #C5DFE2; }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .topbar select, .topbar .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(250, 246, 238, 0.28);
+      color: #FFFFFF;
+    }
+    .topbar select option { background: var(--teal-deep); color: #FFFFFF; }
+    .topbar .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+    select, input {
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    select:focus, input:focus { outline: 2px solid var(--turquoise); border-color: var(--turquoise); }
+
+    .btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-primary {
+      background: var(--amber);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(224, 122, 34, 0.35);
+    }
+    .btn-primary:hover { background: var(--amber-hover); transform: translateY(-1px); }
+    .btn-accent { background: var(--turquoise); color: #FFFFFF; }
+    .btn-accent:hover { background: var(--teal-deep); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { background: var(--cream-dark); }
+    .btn-danger-ghost { background: transparent; color: var(--danger); }
+    .btn-danger-ghost:hover { background: #FDECEC; }
+
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 20px; }
+
+    .hero-strip {
+      background: linear-gradient(125deg, var(--surface) 0%, var(--cream-dark) 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 2px;
+    }
+    .hero-strip h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--teal-deep);
+    }
+    .hero-palette-dots { display: flex; gap: 6px; }
+    .hero-palette-dots span { width: 14px; height: 14px; border-radius: 50%; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 4px 14px rgba(18, 78, 84, 0.05);
+    }
+    .kpi-card.highlight {
+      background: linear-gradient(145deg, var(--teal-deep) 0%, var(--turquoise) 100%);
+      border: none;
+      color: #FFFFFF;
+    }
+    .kpi-card.highlight .kpi-label { color: #F7C794; }
+    .kpi-card.highlight .kpi-value { color: #FFFFFF; }
+    .kpi-card.highlight .kpi-sub { color: #D7EEF0; }
+
+    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .kpi-value {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+    .text-danger { color: var(--danger); }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .side-stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(18, 78, 84, 0.04);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-header h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+    .panel-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--teal-deep);
+      color: #FFFFFF;
+      border-color: var(--teal-deep);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: left;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 12px 8px; border-bottom: 1px solid #F3ECE0; vertical-align: middle; }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: var(--cream); }
+
+    .guest-cell strong { display: block; font-weight: 600; color: var(--teal-deep); }
+    .guest-cell span { font-size: 0.76rem; color: var(--muted); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .badge-Confirmada { background: var(--turquoise-soft); color: var(--teal-deep); }
+    .badge-Concluída { background: #E3F5EA; color: #166534; }
+    .badge-Pendente { background: var(--amber-soft); color: #A6520B; }
+    .badge-Cancelada { background: #FDECEC; color: #991B1B; }
+
+    .expense-list, .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--cream);
+      border: 1px solid #EBE2D2;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+    .expense-meta strong { display: block; font-size: 0.85rem; color: var(--teal-deep); }
+    .expense-meta span { font-size: 0.75rem; color: var(--muted); }
+    .expense-right { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--amber-hover); }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+    .check-item:hover { background: var(--cream); }
+    .check-label { display: flex; align-items: center; gap: 9px; cursor: pointer; flex: 1; }
+    .check-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--amber); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    .inline-form { display: flex; gap: 6px; margin-top: 12px; }
+    .inline-form input { flex: 1; background: var(--cream); }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .icon-btn:hover { background: var(--cream-dark); color: var(--teal-deep); }
+
+    .modal {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0;
+      max-width: 520px;
+      width: calc(100% - 32px);
+      margin: auto;
+      background: var(--cream);
+      box-shadow: 0 24px 50px rgba(18, 78, 84, 0.25);
+    }
+    .modal::backdrop { background: rgba(18, 78, 84, 0.5); }
+    .modal-card { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; color: var(--teal-deep); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid label, .full-width {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+    }
+    .modal-footer { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .spacer { flex: 1; }
+
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.85rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: var(--teal-deep);
+      color: #FFFFFF;
+      border-left: 4px solid var(--amber);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(18, 78, 84, 0.28);
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-strip { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-crest" aria-label="Logo Solar Kite Cumbuco">
+        <svg viewBox="0 0 120 120" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="57" fill="#FAF6EE" stroke="#124E54" stroke-width="3.2"/>
+          <circle cx="60" cy="60" r="51.5" stroke="#E07A22" stroke-width="1.6"/>
+          <circle cx="60" cy="60" r="45.5" stroke="#124E54" stroke-width="1.4"/>
+          <clipPath id="crestClip"><circle cx="60" cy="60" r="44"/></clipPath>
+          <g clip-path="url(#crestClip)">
+            <rect width="120" height="120" fill="#FAF6EE"/>
+            <circle cx="46" cy="63" r="14" fill="#E07A22"/>
+            <circle cx="46" cy="63" r="9.5" fill="#F29E38"/>
+            <g stroke="#E07A22" stroke-width="1.6" stroke-linecap="round">
+              <line x1="46" y1="44" x2="46" y2="40"/>
+              <line x1="35" y1="47" x2="32.5" y2="43.5"/>
+              <line x1="57" y1="47" x2="59.5" y2="43.5"/>
+              <line x1="29" y1="55" x2="25.5" y2="53"/>
+              <line x1="63" y1="55" x2="66.5" y2="53"/>
+            </g>
+            <path d="M16 42 C24 38, 32 41, 37 47 C31 44, 24 44, 16 47 Z" fill="#124E54"/>
+            <path d="M15 49 C23 46, 30 48, 35 53 C29 51, 23 51, 15 54 Z" fill="#124E54"/>
+            <path d="M104 51 C96 48, 89 50, 84 55 C90 53, 96 53, 104 56 Z" fill="#124E54"/>
+            <path d="M105 57 C97 55, 91 57, 86 61 C92 59, 97 59, 105 62 Z" fill="#124E54"/>
+            <path d="M62 32 C72 26, 84 31, 83 43 C79 39, 71 36, 63 39 Z" fill="#E07A22" stroke="#124E54" stroke-width="1.6"/>
+            <path d="M72 29 C77 30, 81 34, 81 40 L76 38 C75 34, 73 32, 69 31 Z" fill="#1E7D86"/>
+            <line x1="64" y1="38" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
+            <line x1="81" y1="42" x2="49" y2="62" stroke="#124E54" stroke-width="1.2"/>
+            <rect x="12" y="63" width="96" height="45" fill="#1E7D86"/>
+            <path d="M14 73 Q34 67, 54 73 T94 71 Q101 69, 106 72 L106 106 L14 106 Z" fill="#2A9AA4"/>
+            <path d="M14 82 Q38 76, 62 83 T106 80 L106 106 L14 106 Z" fill="#FAF6EE" opacity="0.92"/>
+            <path d="M14 86 Q38 80, 62 87 T106 84 L106 106 L14 106 Z" fill="#124E54"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-kicker">CUMBUCO · CEARÁ · BOUTIQUE STAY</div>
+        <h1>Solar Kite Cumbuco</h1>
+        <p>Controle de Reservas, Fluxo Líquido &amp; Operação</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <select id="monthFilter" aria-label="Filtrar mês"></select>
+      <button class="btn btn-ghost" id="btnExport" type="button">Exportar JSON</button>
+      <label class="btn btn-ghost" for="importFile">Importar</label>
+      <input type="file" id="importFile" accept=".json" hidden />
+      <button class="btn btn-primary" id="btnNewBooking" type="button">+ Nova Reserva</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div>
+        <span class="hero-tag">Painel do Proprietário</span>
+        <h2>Gestão financeira e turnover em tempo real</h2>
+      </div>
+      <div class="hero-palette-dots" title="Identidade Visual Solar Kite Cumbuco">
+        <span style="background:#124E54"></span>
+        <span style="background:#1E7D86"></span>
+        <span style="background:#E07A22"></span>
+        <span style="background:#FAF6EE; border:1px solid #d6ccb8"></span>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span class="kpi-label">Receita Líquida (Airbnb)</span>
+        <strong class="kpi-value" id="kpiNetRevenue">R$ 0,00</strong>
+        <small class="kpi-sub" id="kpiGrossSub">Bruto: R$ 0,00 · Taxas: R$ 0,00</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Custos Operacionais</span>
+        <strong class="kpi-value text-danger" id="kpiExpenses">R$ 0,00</strong>
+        <small class="kpi-sub">Limpeza, condomínio, luz, internet</small>
+      </article>
+      <article class="kpi-card highlight">
+        <span class="kpi-label">Resultado Líquido</span>
+        <strong class="kpi-value" id="kpiProfit">R$ 0,00</strong>
+        <small class="kpi-sub" id="kpiMarginSub">Margem operacional: 0%</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Ocupação &amp; Diária Média</span>
+        <strong class="kpi-value" id="kpiOccupancy">0%</strong>
+        <small class="kpi-sub" id="kpiAdrSub">0 noites · Diária líq. R$ 0,00</small>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Reservas</h2>
+            <p class="panel-sub">Clique em qualquer reserva para editar ou alterar status</p>
+          </div>
+          <div class="filter-pills" id="statusPills">
+            <button type="button" class="pill active" data-status="ALL">Todas</button>
+            <button type="button" class="pill" data-status="Confirmada">Confirmadas</button>
+            <button type="button" class="pill" data-status="Concluída">Concluídas</button>
+            <button type="button" class="pill" data-status="Pendente">Pendentes</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hóspede</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Noites</th>
+                <th>Líquido</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Custos &amp; Fixos</h2>
+              <p class="panel-sub">Limpeza, energia, internet, manutenção</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" id="btnNewExpense">+ Custo</button>
+          </div>
+          <ul class="expense-list" id="expensesList"></ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Checklist de Turnover</h2>
+              <p class="panel-sub" id="checklistProgress">0 de 0 concluídos</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnResetChecklist">Resetar</button>
+          </div>
+          <ul class="checklist" id="checklist"></ul>
+          <form class="inline-form" id="addChecklistForm">
+            <input type="text" id="newCheckItem" placeholder="Adicionar item ao checklist..." required />
+            <button type="submit" class="btn btn-sm btn-ghost">Add</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="bookingModal" class="modal">
+    <form method="dialog" id="bookingForm" class="modal-card">
+      <div class="modal-header">
+        <h3 id="bookingModalTitle">Nova Reserva</h3>
+        <button type="button" class="icon-btn" id="closeBookingModal">✕</button>
+      </div>
+      <input type="hidden" id="bookingId" />
+      <div class="form-grid">
+        <label>Hóspede<input type="text" id="guestName" placeholder="Ex: Lucas Mendes" required /></label>
+        <label>Canal
+          <select id="bookingChannel">
+            <option value="Airbnb">Airbnb</option>
+            <option value="Direto">Reserva Direta</option>
+            <option value="Booking">Booking.com</option>
+          </select>
+        </label>
+        <label>Check-in<input type="date" id="checkIn" required /></label>
+        <label>Check-out<input type="date" id="checkOut" required /></label>
+        <label>Valor Bruto (R$)<input type="number" id="grossAmount" step="0.01" min="0" placeholder="1800.00" required /></label>
+        <label>Taxa Plataforma (R$)<input type="number" id="platformFee" step="0.01" min="0" value="0" /></label>
+        <label>Taxa Limpeza Cobrada (R$)<input type="number" id="cleaningFee" step="0.01" min="0" value="0" /></label>
+        <label>Status
+          <select id="bookingStatus">
+            <option value="Confirmada">Confirmada</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Concluída">Concluída</option>
+            <option value="Cancelada">Cancelada</option>
+          </select>
+        </label>
+      </div>
+      <label class="full-width">Observações (voo, kitesurf, berço, checkout tardio...)
+        <input type="text" id="bookingNotes" placeholder="Ex: Casal kitesurfista, check-in 15h" />
+      </label>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-ghost" id="btnDeleteBooking" hidden>Excluir</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" id="cancelBookingModal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar Reserva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="expenseModal" class="modal">
+    <form method="dialog" id="expenseForm" class="modal-card">
+      <div class="modal-header">
+        <h3>Novo Custo Operacional</h3>
+        <button type="button" class="icon-btn" id="closeExpenseModal">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>Descrição<input type="text" id="expenseTitle" placeholder="Ex: Faxina pós-checkout" required /></label>
+        <label>Categoria
+          <select id="expenseCategory">
+            <option value="Limpeza">Limpeza / Lavanderia</option>
+            <option value="Condomínio">Condomínio / IPTU</option>
+            <option value="Utilidades">Energia / Água / Internet</option>
+            <option value="Manutenção">Manutenção / Enxoval</option>
+          </select>
+        </label>
+        <label>Valor (R$)<input type="number" id="expenseAmount" step="0.01" min="0" placeholder="160.00" required /></label>
+        <label>Data<input type="date" id="expenseDate" required /></label>
+      </div>
+      <div class="modal-footer">
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" id="cancelExpenseModal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar Custo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = 'solar_kite_cumbuco_v1';
+
+    const defaultState = {
+      bookings: [
+        { id: 'b1', guest: 'Rafael & Mariana', channel: 'Airbnb', checkIn: '2026-12-18', checkOut: '2026-12-22', gross: 2200, fee: 66, cleaning: 160, status: 'Confirmada', notes: 'Vêm para velejar (kitesurf), check-in 15h' },
+        { id: 'b2', guest: 'Camila Torres', channel: 'Airbnb', checkIn: '2026-12-27', checkOut: '2027-01-02', gross: 4800, fee: 144, cleaning: 180, status: 'Confirmada', notes: 'Pacote Réveillon · 6 noites' },
+        { id: 'b3', guest: 'Henrique Souza', channel: 'Direto', checkIn: '2026-12-05', checkOut: '2026-12-08', gross: 1500, fee: 0, cleaning: 150, status: 'Concluída', notes: 'Pagamento via Pix confirmado' }
+      ],
+      expenses: [
+        { id: 'e1', title: 'Faxina pós-checkout (Henrique)', category: 'Limpeza', amount: 150, date: '2026-12-08' },
+        { id: 'e2', title: 'Condomínio Solar Kite Cumbuco', category: 'Condomínio', amount: 520, date: '2026-12-10' },
+        { id: 'e3', title: 'Internet Fibra 500Mb', category: 'Utilidades', amount: 119.90, date: '2026-12-12' }
+      ],
+      checklist: [
+        { id: 'c1', text: 'Conferir enxoval (lençóis, toalhas de banho e praia)', done: true },
+        { id: 'c2', text: 'Testar Wi-Fi, ar-condicionado e smart TV', done: true },
+        { id: 'c3', text: 'Repor café, água, papel higiênico e kit básico', done: false },
+        { id: 'c4', text: 'Gerar senha temporária da fechadura digital', done: false },
+        { id: 'c5', text: 'Enviar guia de check-in e localização ao hóspede', done: false }
+      ]
+    };
+
+    let state = loadState();
+    let statusFilter = 'ALL';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return structuredClone(defaultState);
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function calcNights(inStr, outStr) {
+      const diff = Math.round((new Date(outStr + 'T12:00:00') - new Date(inStr + 'T12:00:00')) / 86400000);
+      return diff > 0 ? diff : 1;
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '-';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function populateMonthFilter() {
+      const sel = document.getElementById('monthFilter');
+      const months = new Set(['ALL']);
+      state.bookings.forEach(b => b.checkIn && months.add(b.checkIn.slice(0, 7)));
+      state.expenses.forEach(e => e.date && months.add(e.date.slice(0, 7)));
+      const current = sel.value || 'ALL';
+      sel.innerHTML = '';
+      [...months].sort().forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        if (m === 'ALL') opt.textContent = 'Todos os meses';
+        else {
+          const [y, mo] = m.split('-');
+          const label = new Date(Number(y), Number(mo) - 1, 1).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' });
+          opt.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+        }
+        sel.appendChild(opt);
+      });
+      sel.value = [...months].includes(current) ? current : 'ALL';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function render() {
+      populateMonthFilter();
+      const month = document.getElementById('monthFilter').value;
+
+      const activeBookings = state.bookings.filter(b => b.status !== 'Cancelada' && (month === 'ALL' || b.checkIn.startsWith(month)));
+      const filteredBookings = state.bookings
+        .filter(b => month === 'ALL' || b.checkIn.startsWith(month))
+        .filter(b => statusFilter === 'ALL' || b.status === statusFilter)
+        .sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+      const filteredExpenses = state.expenses
+        .filter(e => month === 'ALL' || e.date.startsWith(month))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      let grossTotal = 0, feeTotal = 0, netTotal = 0, nightsTotal = 0;
+      activeBookings.forEach(b => {
+        const gross = Number(b.gross || 0) + Number(b.cleaning || 0);
+        const fee = Number(b.fee || 0);
+        grossTotal += gross;
+        feeTotal += fee;
+        netTotal += (gross - fee);
+        nightsTotal += calcNights(b.checkIn, b.checkOut);
+      });
+
+      const expensesTotal = filteredExpenses.reduce((acc, e) => acc + Number(e.amount || 0), 0);
+      const profit = netTotal - expensesTotal;
+      const margin = netTotal > 0 ? Math.round((profit / netTotal) * 100) : 0;
+      const baseDays = month === 'ALL' ? 30 : new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate();
+      const occupancy = Math.min(100, Math.round((nightsTotal / baseDays) * 100));
+      const adr = nightsTotal > 0 ? (netTotal / nightsTotal) : 0;
+
+      document.getElementById('kpiNetRevenue').textContent = brl(netTotal);
+      document.getElementById('kpiGrossSub').textContent = `Bruto: ${brl(grossTotal)} · Taxas: ${brl(feeTotal)}`;
+      document.getElementById('kpiExpenses').textContent = brl(expensesTotal);
+      document.getElementById('kpiProfit').textContent = brl(profit);
+      document.getElementById('kpiMarginSub').textContent = `Margem operacional: ${margin}%`;
+      document.getElementById('kpiOccupancy').textContent = `${occupancy}%`;
+      document.getElementById('kpiAdrSub').textContent = `${nightsTotal} noites · Diária líq. ${brl(adr)}`;
+
+      const tbody = document.getElementById('bookingsBody');
+      tbody.innerHTML = filteredBookings.length ? filteredBookings.map(b => {
+        const nights = calcNights(b.checkIn, b.checkOut);
+        const net = Number(b.gross || 0) + Number(b.cleaning || 0) - Number(b.fee || 0);
+        return `<tr data-id="${b.id}">
+          <td class="guest-cell"><strong>${escapeHtml(b.guest)}</strong><span>${escapeHtml(b.channel)}${b.notes ? ' · ' + escapeHtml(b.notes) : ''}</span></td>
+          <td>${formatDateBR(b.checkIn)}</td>
+          <td>${formatDateBR(b.checkOut)}</td>
+          <td>${nights}</td>
+          <td><strong>${brl(net)}</strong></td>
+          <td><span class="badge badge-${b.status}">${b.status}</span></td>
+          <td><button type="button" class="icon-btn" title="Editar">✎</button></td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="7" class="empty-state">Nenhuma reserva encontrada neste filtro.</td></tr>`;
+
+      const expList = document.getElementById('expensesList');
+      expList.innerHTML = filteredExpenses.length ? filteredExpenses.map(e => `
+        <li class="expense-item">
+          <div class="expense-meta"><strong>${escapeHtml(e.title)}</strong><span>${escapeHtml(e.category)} · ${formatDateBR(e.date)}</span></div>
+          <div class="expense-right"><span>${brl(e.amount)}</span><button type="button" class="icon-btn" data-del-expense="${e.id}" title="Remover">✕</button></div>
+        </li>`).join('') : `<li class="empty-state">Sem custos lançados no período.</li>`;
+
+      const checkUl = document.getElementById('checklist');
+      const doneCount = state.checklist.filter(c => c.done).length;
+      document.getElementById('checklistProgress').textContent = `${doneCount} de ${state.checklist.length} concluídos`;
+      checkUl.innerHTML = state.checklist.map(c => `
+        <li class="check-item ${c.done ? 'done' : ''}">
+          <label class="check-label"><input type="checkbox" data-toggle-check="${c.id}" ${c.done ? 'checked' : ''} /><span>${escapeHtml(c.text)}</span></label>
+          <button type="button" class="icon-btn" data-del-check="${c.id}" title="Remover">✕</button>
+        </li>`).join('');
+    }
+
+    document.getElementById('monthFilter').addEventListener('change', render);
+    document.getElementById('statusPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      statusFilter = btn.dataset.status;
+      render();
+    });
+
+    const bookingModal = document.getElementById('bookingModal');
+    const bookingForm = document.getElementById('bookingForm');
+    function openBookingModal(booking = null) {
+      bookingForm.reset();
+      document.getElementById('bookingId').value = booking ? booking.id : '';
+      document.getElementById('bookingModalTitle').textContent = booking ? 'Editar Reserva' : 'Nova Reserva';
+      document.getElementById('btnDeleteBooking').hidden = !booking;
+      if (booking) {
+        document.getElementById('guestName').value = booking.guest;
+        document.getElementById('bookingChannel').value = booking.channel;
+        document.getElementById('checkIn').value = booking.checkIn;
+        document.getElementById('checkOut').value = booking.checkOut;
+        document.getElementById('grossAmount').value = booking.gross;
+        document.getElementById('platformFee').value = booking.fee;
+        document.getElementById('cleaningFee').value = booking.cleaning;
+        document.getElementById('bookingStatus').value = booking.status;
+        document.getElementById('bookingNotes').value = booking.notes || '';
+      }
+      bookingModal.showModal();
+    }
+    document.getElementById('btnNewBooking').addEventListener('click', () => openBookingModal());
+    document.getElementById('closeBookingModal').addEventListener('click', () => bookingModal.close());
+    document.getElementById('cancelBookingModal').addEventListener('click', () => bookingModal.close());
+    document.getElementById('bookingsBody').addEventListener('click', (e) => {
+      const row = e.target.closest('tr[data-id]');
+      if (!row) return;
+      const booking = state.bookings.find(b => b.id === row.dataset.id);
+      if (booking) openBookingModal(booking);
+    });
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('bookingId').value;
+      const payload = {
+        id: id || 'b_' + Date.now(),
+        guest: document.getElementById('guestName').value.trim(),
+        channel: document.getElementById('bookingChannel').value,
+        checkIn: document.getElementById('checkIn').value,
+        checkOut: document.getElementById('checkOut').value,
+        gross: parseFloat(document.getElementById('grossAmount').value) || 0,
+        fee: parseFloat(document.getElementById('platformFee').value) || 0,
+        cleaning: parseFloat(document.getElementById('cleaningFee').value) || 0,
+        status: document.getElementById('bookingStatus').value,
+        notes: document.getElementById('bookingNotes').value.trim()
+      };
+      if (id) {
+        const idx = state.bookings.findIndex(b => b.id === id);
+        if (idx !== -1) state.bookings[idx] = payload;
+        showToast('Reserva atualizada.');
+      } else {
+        state.bookings.push(payload);
+        showToast('Nova reserva salva.');
+      }
+      saveState(); bookingModal.close(); render();
+    });
+    document.getElementById('btnDeleteBooking').addEventListener('click', () => {
+      const id = document.getElementById('bookingId').value;
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      saveState(); bookingModal.close(); render();
+      showToast('Reserva removida.');
+    });
+
+    const expenseModal = document.getElementById('expenseModal');
+    const expenseForm = document.getElementById('expenseForm');
+    document.getElementById('btnNewExpense').addEventListener('click', () => {
+      expenseForm.reset();
+      document.getElementById('expenseDate').value = new Date().toISOString().slice(0, 10);
+      expenseModal.showModal();
+    });
+    document.getElementById('closeExpenseModal').addEventListener('click', () => expenseModal.close());
+    document.getElementById('cancelExpenseModal').addEventListener('click', () => expenseModal.close());
+    expenseForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.expenses.push({
+        id: 'e_' + Date.now(),
+        title: document.getElementById('expenseTitle').value.trim(),
+        category: document.getElementById('expenseCategory').value,
+        amount: parseFloat(document.getElementById('expenseAmount').value) || 0,
+        date: document.getElementById('expenseDate').value
+      });
+      saveState(); expenseModal.close(); render();
+      showToast('Custo operacional salvo.');
+    });
+    document.getElementById('expensesList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-del-expense]');
+      if (!btn) return;
+      state.expenses = state.expenses.filter(x => x.id !== btn.dataset.delExpense);
+      saveState(); render();
+      showToast('Custo removido.');
+    });
+
+    document.getElementById('checklist').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-toggle-check]');
+      if (!cb) return;
+      const item = state.checklist.find(c => c.id === cb.dataset.toggleCheck);
+      if (item) item.done = cb.checked;
+      saveState(); render();
+    });
+    document.getElementById('checklist').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-del-check]');
+      if (!btn) return;
+      state.checklist = state.checklist.filter(c => c.id !== btn.dataset.delCheck);
+      saveState(); render();
+    });
+    document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newCheckItem');
+      const text = input.value.trim();
+      if (!text) return;
+      state.checklist.push({ id: 'c_' + Date.now(), text, done: false });
+      input.value = '';
+      saveState(); render();
+    });
+    document.getElementById('btnResetChecklist').addEventListener('click', () => {
+      state.checklist.forEach(c => c.done = false);
+      saveState(); render();
+      showToast('Checklist resetado.');
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `solar-kite-cumbuco-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('Backup JSON exportado.');
+    });
+    document.getElementById('importFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.bookings && parsed.expenses && parsed.checklist) {
+            state = parsed; saveState(); render();
+            showToast('Backup importado com sucesso.');
+          } else {
+            showToast('Formato de JSON inválido.');
+          }
+        } catch (err) {
+          showToast('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    render();
+  </script>
+</body>
+</html>
